@@ -20,6 +20,7 @@ execute:
   echo: false
   message: FALSE
   warning: FALSE
+  output: asis
 ---
 
 ## Professional Appointments
@@ -51,4 +52,42 @@ read_delim(here("data", "positions.csv"), "\t") |>
     sep = "->",
   ) |> 
   resume_entry()
+```
+
+## Education
+
+```{r}
+
+read_csv(here("data","education.csv")) |> 
+  resume_entry(date = "start")
+
+```
+
+## Certifications
+
+```{r}
+
+read_csv(here("data", "certifications.csv")) |>
+  resume_entry(title = "title", description = "description", date = "start")
+
+```
+
+## Grants
+
+### Funded
+
+```{r}
+
+read_csv(here("data","grants_funded.csv")) |> 
+  resume_entry(date = "start")
+
+```
+
+### Unfunded
+
+```{r}
+
+read_csv(here("data","grants_unfunded.csv")) |> 
+  resume_entry(date = "start")
+
 ```
