@@ -6,10 +6,10 @@ author:
   position: "Associate Professor of Psychology"
   address: "Department of Psychology, Georgia Southern University, PO Box 8041, Statesboro, GA 30460-8041"
   contacts:
-    - icon: fa envelope
+    - icon: assets/icons/envelope-fill.svg
       text: jfriedel@georgiasouthern.edu
       url: "mailto:jfriedel@georgiasouthern.edu"
-    - icon: fa phone
+    - icon: assets/icons/telephone-fill.svg
       text: 912-478-0868
       url: "tel:+19124780868"
     - icon: fa brands orcid

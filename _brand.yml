@@ -1,0 +1,22 @@
+color:
+  palette:
+    plum: "#4A2545"
+    amber: "#9A5B13"
+    charcoal: "#222222"
+    white: "#FFFFFF"
+  foreground: charcoal
+  background: white
+  primary: plum       # Section heading accents and structural highlights
+  link: amber         # Hyperlinks (ORCID, DOIs, email, website)
+
+typography:
+  fonts:
+    - family: Atkinson Hyperlegible Next
+      source: google
+    - family: Source Serif 4
+      source: google
+  base: Atkinson Hyperlegible Next
+
+defaults:
+  awesomecv-typst:
+    font-header: Source Serif 4
