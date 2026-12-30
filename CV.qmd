@@ -16,4 +16,39 @@ author:
       text: 0000-0002-1516-330X
       url: "https://orcid.org/0000-0002-1516-330X"
 format: awesomecv-typst
+execute:
+  echo: false
+  message: FALSE
+  warning: FALSE
 ---
+
+## Professional Appointments
+
+```{r}
+#| output: FALSE
+#| message: FALSE
+#| warning: FALSE
+
+library(here)
+library(readr)
+library(typstcv)
+library(lubridate)
+
+
+```
+
+```{r}
+#| output: asis
+read_delim(here("data", "positions.csv"), "\t") |>
+  dplyr::mutate(
+    start = mdy(start),
+    end = mdy(end)
+  ) |> 
+  format_date(
+    start = "start",
+    end = "end",
+    date_format = "%Y",
+    sep = "->",
+  ) |> 
+  resume_entry()
+```
