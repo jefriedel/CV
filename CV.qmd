@@ -82,6 +82,22 @@ read_csv(here("data", "certifications.csv")) |>
 
 ```
 
+## Refereed Publications
+
+```{=typst}
+#show regex("Friedel, J\.( E\.)?"): strong
+#bibliography("assets/refs/Pubs.bib", style: "assets/refs/apa-cv.csl",
+              full: true, title: none)
+```
+
+## Refereed Book Chapters
+
+```{=typst}
+#show regex("Friedel, J\.( E\.)?"): strong
+#bibliography("assets/refs/Book Chapters.bib", style: "assets/refs/apa-cv.csl",
+              full: true, title: none)
+```
+
 ## Grants
 
 ### Funded
