@@ -15,6 +15,8 @@ author:
     - icon: fa brands orcid
       text: 0000-0002-1516-330X
       url: "https://orcid.org/0000-0002-1516-330X"
+filters:
+  - keep-entries.lua
 format: awesomecv-typst
 execute:
   echo: false
@@ -22,6 +24,14 @@ execute:
   warning: FALSE
   output: asis
 ---
+
+```{=typst}
+#show heading.where(level: 1): it => block(above: 1.5em, below: 1em, width: 100%)[
+  #set text(size: 15pt, weight: "bold", fill: brand-color.primary)
+  #it.body
+  #box(width: 1fr, line(length: 100%, stroke: 0.5pt + brand-color.primary))
+]
+```
 
 ## Professional Appointments
 
@@ -49,7 +59,7 @@ read_delim(here("data", "positions.csv"), "\t") |>
     start = "start",
     end = "end",
     date_format = "%Y",
-    sep = "->",
+    sep = " -- ",
   ) |> 
   resume_entry()
 ```

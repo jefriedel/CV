@@ -6,8 +6,8 @@ color:
     white: "#FFFFFF"
   foreground: charcoal
   background: white
-  primary: plum       # Section heading accents and structural highlights
-  link: amber         # Hyperlinks (ORCID, DOIs, email, website)
+  primary: amber       # Section heading accents and structural highlights
+  link: plum         # Hyperlinks (ORCID, DOIs, email, website)
 
 typography:
   fonts:
@@ -16,7 +16,4 @@ typography:
     - family: Source Serif 4
       source: google
   base: Atkinson Hyperlegible Next
-
-defaults:
-  awesomecv-typst:
-    font-header: Source Serif 4
+  headings: Source Serif 4
