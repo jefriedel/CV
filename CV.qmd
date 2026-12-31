@@ -181,3 +181,18 @@ read_csv(
   ) |>
   resume_entry(details = c("details_1", "details_2"))
 ```
+
+## Professional Development
+
+```{r}
+read_csv(here("data", "professional_development.csv"), show_col_types = FALSE) |>
+  resume_entry(date = "start", details = c("details_1","details_2"))
+```
+
+## Professional Work Experience
+
+```{r}
+read_csv(here("data", "work_experience.csv"), show_col_types = FALSE) |>
+  resume_entry(date = "start", details = c("details_1","details_2"))
+```
+
