@@ -135,3 +135,49 @@ read_csv(here("data", "software.csv"), show_col_types = FALSE) |>
 read_csv(here("data", "awards.csv"), show_col_types = FALSE) |>
   resume_entry(date = "start", details = c("details_1","details_2"))
 ```
+
+## Teaching Experience
+
+### Instructor
+
+```{r}
+
+read_csv(
+  here("data", "teaching_instructor.csv"),
+  show_col_types = FALSE,
+  na = c("", "Present", "NA")
+) |>
+  dplyr::mutate(
+    start = make_date(start),
+    end = make_date(end)
+  ) |> 
+  format_date(
+    start = "start",
+    end = "end",
+    date_format = "%Y",
+    sep = " -- ",
+  ) |>
+  resume_entry(details = c("details_1", "details_2"))
+```
+
+### Teaching Assistant
+
+```{r}
+
+read_csv(
+  here("data", "teaching_assistant.csv"),
+  show_col_types = FALSE,
+  na = c("", "Present", "NA")
+) |>
+  dplyr::mutate(
+    start = make_date(start),
+    end = make_date(end)
+  ) |> 
+  format_date(
+    start = "start",
+    end = "end",
+    date_format = "%Y",
+    sep = " -- ",
+  ) |>
+  resume_entry(details = c("details_1", "details_2"))
+```
