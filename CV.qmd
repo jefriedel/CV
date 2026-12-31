@@ -101,3 +101,23 @@ read_csv(here("data","grants_unfunded.csv")) |>
   resume_entry(date = "start")
 
 ```
+
+## Theses and Dissertations
+
+### Theses
+
+```{r}
+read_csv(here("data", "theses.csv"), show_col_types = FALSE) |>
+  dplyr::mutate(details_2 = ifelse(details_2 == "Chair", "*Chair*", details_2)) |>
+  resume_entry(date = "start", details = c("details_2", "details_1"))
+
+```
+
+### Dissertations
+
+```{r}
+read_csv(here("data", "dissertations.csv"), show_col_types = FALSE) |>
+  dplyr::mutate(details_2 = ifelse(details_2 == "Chair", "*Chair*", details_2)) |>
+  resume_entry(date = "start", details = c("details_2", "details_1"))
+
+```
