@@ -290,3 +290,34 @@ read_csv(
   resume_entry(details = c("details_1", "details_2"))
 
 ```
+
+## Media Coverage
+
+```{=typst}
+#par(hanging-indent: 0.5in)[
+  Constable, S. (2017, March 27). The key to financial discipline? It may be as simple as taking a class. _The Wall Street Journal_. https://www.wsj.com/articles/the-key-to-financial-discipline-it-may-be-as-simple-as-taking-a-class-1490582293
+]
+```
+
+## Professional Affiliations
+
+```{r}
+
+read_csv(
+  here("data", "affiliations.csv"),
+  show_col_types = FALSE,
+  na = c("", "Present", "NA")
+) |>
+  dplyr::mutate(
+    start = make_date(start),
+    end = make_date(end)
+  ) |> 
+  format_date(
+    start = "start",
+    end = "end",
+    date_format = "%Y",
+    sep = " -- ",
+  ) |>
+  resume_entry()
+
+```

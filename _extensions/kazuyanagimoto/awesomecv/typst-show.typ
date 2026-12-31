@@ -1,3 +1,5 @@
+// LOCAL EDIT: font-header, color-accent and color-link fall back to _brand.yml
+// (typography.headings, color.primary, color.link). Redo after updating the extension.
 #show: resume.with(
 $if(title)$
   title: [$title$],
@@ -25,8 +27,8 @@ $if(profile-photo)$
 $endif$
 $if(style.font-header)$
   font-header: ("$style.font-header$",),
-$elseif(brand.defaults.awesomecv-typst.font-header)$
-  font-header: ("$brand.defaults.awesomecv-typst.font-header$", ),
+$elseif(brand.typography.headings.family)$
+  font-header: $brand.typography.headings.family$,
 $endif$
 $if(style.font-text)$
   font-text: ("$style.font-text$",),
@@ -35,12 +37,12 @@ $elseif(brand.typography.base.family)$
 $endif$
 $if(style.color-accent)$
   color-accent: rgb("$style.color-accent$"),
-$elseif(brand.color.primary)$
+$else$
   color-accent: brand-color.primary,
 $endif$
 $if(style.color-link)$
   color-link: rgb("$style.color-link$"),
-$elseif(brand.color.link)$
+$else$
   color-link: brand-color.link,
 $endif$
 $if(keywords)$
