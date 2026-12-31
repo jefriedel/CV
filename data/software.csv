@@ -1,0 +1,4 @@
+title,description,start,end,details_1
+discAUC: Linear and Non-Linear AUC for Discounting Data,R package,2021,,https://cran.r-project.org/package=discAUC
+Monte Carlo Analysis for Single-Subject Experimental Designs,Web app (Shiny),2021,,https://shiny.georgiasouthern.edu/BA_Monte_Carlo/
+Fail-Safe _k_ and ITSSIM Effect Size Calculator,Web app (Shiny),2026,,https://github.com/jefriedel/Fail_Safe_k

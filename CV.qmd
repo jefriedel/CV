@@ -121,3 +121,17 @@ read_csv(here("data", "dissertations.csv"), show_col_types = FALSE) |>
   resume_entry(date = "start", details = c("details_2", "details_1"))
 
 ```
+
+## Software
+
+```{r}
+read_csv(here("data", "software.csv"), show_col_types = FALSE) |>
+  resume_entry(date = "start", details = c("details_1"))
+```
+
+## Awards and Recognitions
+
+```{r}
+read_csv(here("data", "awards.csv"), show_col_types = FALSE) |>
+  resume_entry(date = "start", details = c("details_1","details_2"))
+```
