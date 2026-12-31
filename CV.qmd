@@ -244,3 +244,49 @@ cat("```{=typst}\n#grid(columns: (1fr, 1fr), column-gutter: 1em,\n[\n",
     as_list_nopoint(journals[-(1:half)]), "\n])\n```\n")
 
 ```
+
+## Professional Service
+
+```{r}
+
+read_csv(
+  here("data", "professional_service.csv"),
+  show_col_types = FALSE,
+  na = c("", "Present", "NA")
+) |>
+  dplyr::mutate(
+    start = make_date(start),
+    end = make_date(end)
+  ) |> 
+  format_date(
+    start = "start",
+    end = "end",
+    date_format = "%Y",
+    sep = " -- ",
+  ) |>
+  resume_entry(details = c("details_1", "details_2"))
+
+```
+
+## Departmental and University Service
+
+```{r}
+
+read_csv(
+  here("data", "university_service.csv"),
+  show_col_types = FALSE,
+  na = c("", "Present", "NA")
+) |>
+  dplyr::mutate(
+    start = make_date(start),
+    end = make_date(end)
+  ) |> 
+  format_date(
+    start = "start",
+    end = "end",
+    date_format = "%Y",
+    sep = " -- ",
+  ) |>
+  resume_entry(details = c("details_1", "details_2"))
+
+```
