@@ -86,6 +86,7 @@ read_csv(here("data", "certifications.csv")) |>
 
 ```{=typst}
 #show regex("Friedel, J\.( E\.)?"): strong
+#show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
 #bibliography("assets/refs/Pubs.bib", style: "assets/refs/apa-cv.csl",
               full: true, title: none)
 ```
@@ -94,6 +95,7 @@ read_csv(here("data", "certifications.csv")) |>
 
 ```{=typst}
 #show regex("Friedel, J\.( E\.)?"): strong
+#show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
 #bibliography("assets/refs/Book Chapters.bib", style: "assets/refs/apa-cv.csl",
               full: true, title: none)
 ```
@@ -140,9 +142,16 @@ read_csv(here("data", "dissertations.csv"), show_col_types = FALSE) |>
 
 ## Software
 
-```{r}
+<!-- ```{r}
 read_csv(here("data", "software.csv"), show_col_types = FALSE) |>
   resume_entry(date = "start", details = c("details_1"))
+``` -->
+
+```{=typst}
+#show regex("Friedel, J\.( E\.)?"): strong
+#show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#bibliography("assets/refs/Software.bib", style: "assets/refs/apa-cv.csl",
+              full: true, title: none)
 ```
 
 ## Awards and Recognitions

@@ -566,7 +566,7 @@
     <group delimiter="-" prefix="(" suffix=")">
       <choose>
         <if variable="issued">
-          <group delimiter=", ">
+          <group>
             <group>
               <text macro="date-issued-year"/>
               <text variable="year-suffix"/>
@@ -702,7 +702,7 @@
   </macro>
   <macro name="date-issued-month-day">
     <date variable="issued">
-      <date-part name="month"/>
+      <date-part name="month" prefix=", "/>
       <date-part name="day" prefix=" "/>
     </date>
   </macro>
