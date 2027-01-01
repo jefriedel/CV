@@ -36,6 +36,7 @@ execute:
 ## Professional Appointments
 
 ```{r}
+#| label: setup
 #| output: FALSE
 #| message: FALSE
 #| warning: FALSE
@@ -62,6 +63,7 @@ read_dated <- function(file) {
 ```
 
 ```{r}
+#| label: positions
 #| output: asis
 read_delim(here("data", "positions.csv"), "\t") |>
   dplyr::mutate(
@@ -80,6 +82,7 @@ read_delim(here("data", "positions.csv"), "\t") |>
 ## Education
 
 ```{r}
+#| label: education-entries
 
 read_csv(here("data","education.csv")) |> 
   resume_entry(date = "start")
@@ -89,6 +92,7 @@ read_csv(here("data","education.csv")) |>
 ## Certifications
 
 ```{r}
+#| label: certifications-entries
 
 read_csv(here("data", "certifications.csv")) |>
   resume_entry(title = "title", description = "description", date = "start")
@@ -120,6 +124,7 @@ read_csv(here("data", "certifications.csv")) |>
 ### Funded
 
 ```{r}
+#| label: grants-funded
 
 read_csv(here("data","grants_funded.csv")) |> 
   resume_entry(date = "start")
@@ -129,6 +134,7 @@ read_csv(here("data","grants_funded.csv")) |>
 ### Unfunded
 
 ```{r}
+#| label: grants-unfunded
 
 read_csv(here("data","grants_unfunded.csv")) |> 
   resume_entry(date = "start")
@@ -140,6 +146,7 @@ read_csv(here("data","grants_unfunded.csv")) |>
 ### Theses
 
 ```{r}
+#| label: theses-entries
 read_csv(here("data", "theses.csv"), show_col_types = FALSE) |>
   dplyr::mutate(details_2 = ifelse(details_2 == "Chair", "*Chair*", details_2)) |>
   resume_entry(date = "start", details = c("details_2", "details_1"))
@@ -149,6 +156,7 @@ read_csv(here("data", "theses.csv"), show_col_types = FALSE) |>
 ### Dissertations
 
 ```{r}
+#| label: dissertations-entries
 read_csv(here("data", "dissertations.csv"), show_col_types = FALSE) |>
   dplyr::mutate(details_2 = ifelse(details_2 == "Chair", "*Chair*", details_2)) |>
   resume_entry(date = "start", details = c("details_2", "details_1"))
@@ -173,6 +181,7 @@ read_csv(here("data", "software.csv"), show_col_types = FALSE) |>
 ## Awards and Recognitions
 
 ```{r}
+#| label: awards
 read_csv(here("data", "awards.csv"), show_col_types = FALSE) |>
   resume_entry(date = "start", details = c("details_1","details_2"))
 ```
@@ -242,6 +251,7 @@ read_csv(here("data", "awards.csv"), show_col_types = FALSE) |>
 ### Instructor
 
 ```{r}
+#| label: teaching-instructor
 
 read_dated("teaching_instructor.csv") |>
   resume_entry(details = c("details_1", "details_2"))
@@ -250,6 +260,7 @@ read_dated("teaching_instructor.csv") |>
 ### Teaching Assistant
 
 ```{r}
+#| label: teaching-assistant-entries
 
 read_dated("teaching_assistant.csv") |>
   resume_entry(details = c("details_1", "details_2"))
@@ -258,6 +269,7 @@ read_dated("teaching_assistant.csv") |>
 ## Professional Development
 
 ```{r}
+#| label: professional-development-entries
 read_csv(here("data", "professional_development.csv"), show_col_types = FALSE) |>
   resume_entry(date = "start", details = c("details_1","details_2"))
 ```
@@ -265,6 +277,7 @@ read_csv(here("data", "professional_development.csv"), show_col_types = FALSE) |
 ## Professional Work Experience
 
 ```{r}
+#| label: work-experience
 read_dated("work_experience.csv") |>
   resume_entry(details = c("details_1","details_2"))
 ```
@@ -272,6 +285,7 @@ read_dated("work_experience.csv") |>
 ## Relevant Coursework
 
 ```{r}
+#| label: coursework
 read_csv(here("data", "coursework.csv"), show_col_types = FALSE) |>
   resume_entry()
 ```
@@ -279,6 +293,7 @@ read_csv(here("data", "coursework.csv"), show_col_types = FALSE) |>
 ## Editorial Experience
 
 ```{r}
+#| label: editorial-boards
 
 read_csv(
   here("data", "editorial_boards.csv"),
@@ -302,6 +317,7 @@ read_csv(
 ### Guest Reviewer
 
 ```{r}
+#| label: reviewer-journals
 
 journals <- read_csv(here("data", "reviewer.csv"), show_col_types = FALSE)$journal |>
   sort()
@@ -321,6 +337,7 @@ cat("```{=typst}\n#grid(columns: (1fr, 1fr), column-gutter: 1em,\n[\n",
 ## Professional Service
 
 ```{r}
+#| label: professional-service-entries
 
 read_dated("professional_service.csv") |>
   resume_entry(details = c("details_1", "details_2"))
@@ -330,6 +347,7 @@ read_dated("professional_service.csv") |>
 ## Departmental and University Service
 
 ```{r}
+#| label: university-service
 
 read_dated("university_service.csv") |>
   resume_entry(details = c("details_1", "details_2"))
@@ -347,6 +365,7 @@ read_dated("university_service.csv") |>
 ## Professional Affiliations
 
 ```{r}
+#| label: affiliations
 
 read_csv(
   here("data", "affiliations.csv"),

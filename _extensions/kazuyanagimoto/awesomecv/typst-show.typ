@@ -1,5 +1,6 @@
-// LOCAL EDIT: font-header, color-accent and color-link fall back to _brand.yml
-// (typography.headings, color.primary, color.link). Redo after updating the extension.
+// LOCAL EDIT: font-header, color-accent, color-link and color-text fall back to _brand.yml
+// (typography.headings, color.primary, color.link, color.foreground). typst-template.typ also
+// has local edits marked "LOCAL EDIT" (state-color-text). Redo both after updating the extension.
 #show: resume.with(
 $if(title)$
   title: [$title$],
@@ -44,6 +45,11 @@ $if(style.color-link)$
   color-link: rgb("$style.color-link$"),
 $else$
   color-link: brand-color.link,
+$endif$
+$if(style.color-text)$
+  color-text: rgb("$style.color-text$"),
+$else$
+  color-text: brand-color.foreground,
 $endif$
 $if(keywords)$
   keywords: [$for(keywords)$$keywords$$sep$, $endfor$],

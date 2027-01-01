@@ -16,6 +16,8 @@
 #let state-font-text = state("font-text", (:))
 #let state-color-accent = state("color-accent", color-darknight)
 #let state-color-link = state("color-link", color-darknight)
+// LOCAL EDIT: main text colour, set from _brand.yml color.foreground
+#let state-color-text = state("color-text", color-darknight)
 
 //------------------------------------------------------------------------------
 // Helper functions
@@ -27,9 +29,9 @@
   if icon_string.starts-with("fa ") [
     #let parts = icon_string.split(" ")
     #if parts.len() == 2 {
-      fa-icon(parts.at(1), fill: color-darknight)
+      context fa-icon(parts.at(1), fill: state-color-text.get())
     } else if parts.len() == 3 and parts.at(1) == "brands" {
-      fa-icon(parts.at(2), font: "Font Awesome 6 Brands", fill: color-darknight)
+      context fa-icon(parts.at(2), font: "Font Awesome 6 Brands", fill: state-color-text.get())
     } else {
       assert(false, "Invalid fontawesome icon string")
     }
@@ -114,12 +116,14 @@
   )
   pad[
     #__justify_align[
-      #set text(
-        size: 12pt,
-        weight: "bold",
-        fill: color-darkgray,
-      )
-      #primary
+      #context {
+        set text(
+          size: 12pt,
+          weight: "bold",
+          fill: state-color-text.get(),
+        )
+        primary
+      }
     ][
       #secondary-right-header[#secondary]
     ]
@@ -297,12 +301,12 @@
 // Resume Entries
 //------------------------------------------------------------------------------
 
-#let resume-item(body) = {
+#let resume-item(body) = context {
   set text(
     size: 10pt,
     style: "normal",
     weight: "light",
-    fill: color-darknight,
+    fill: state-color-text.get(),
   )
   set par(leading: 0.65em)
   set list(indent: 1em)
@@ -334,6 +338,7 @@
   font-text: "Source Sans 3",
   color-accent: rgb("#dc3522"),
   color-link: color-darknight,
+  color-text: color-darknight,
   title-meta: none,
   author-meta: none,
   body,
@@ -343,6 +348,7 @@
   state-font-text.update(font-text)
   state-color-accent.update(color-accent)
   state-color-link.update(color-link)
+  state-color-text.update(color-text)
 
   // Set document metadata -----------------------------------------------------
   set document(
@@ -353,7 +359,7 @@
   set text(
     font: (font-text),
     size: 11pt,
-    fill: color-darkgray,
+    fill: color-text,
     fallback: true,
   )
 

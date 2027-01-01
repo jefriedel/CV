@@ -4,10 +4,11 @@ color:
     amber: "#9A5B13"
     charcoal: "#222222"
     white: "#FFFFFF"
-  foreground: charcoal
+    text: "#1F1F1F"
+  foreground: text     # body text: slightly off black
   background: white
   primary: amber       # Section heading accents and structural highlights
-  link: plum         # Hyperlinks (ORCID, DOIs, email, website)
+  link: amber         # Hyperlinks (ORCID, DOIs, email, website)
 
 typography:
   fonts:
