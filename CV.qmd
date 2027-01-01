@@ -45,6 +45,19 @@ library(readr)
 library(typstcv)
 library(lubridate)
 
+# Date range for a CV entry: "2020 -- 2024", "2020 -- Present" when end is "Present",
+# and just "2020" when end is empty or the same year as start.
+read_dated <- function(file) {
+  read_csv(here("data", file), show_col_types = FALSE) |>
+    dplyr::mutate(
+      single = is.na(end) | as.character(end) == as.character(start),
+      start = make_date(suppressWarnings(as.integer(start))),
+      end = make_date(suppressWarnings(as.integer(end)))
+    ) |>
+    format_date(start = "start", end = "end", date_format = "%Y", sep = " -- ") |>
+    dplyr::mutate(date = ifelse(single, start, date))
+}
+
 
 ```
 
@@ -87,6 +100,7 @@ read_csv(here("data", "certifications.csv")) |>
 ```{=typst}
 #show regex("Friedel, J\.( E\.)?"): strong
 #show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#show "?.": "?"
 #bibliography("assets/refs/Pubs.bib", style: "assets/refs/apa-cv.csl",
               full: true, title: none)
 ```
@@ -96,6 +110,7 @@ read_csv(here("data", "certifications.csv")) |>
 ```{=typst}
 #show regex("Friedel, J\.( E\.)?"): strong
 #show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#show "?.": "?"
 #bibliography("assets/refs/Book Chapters.bib", style: "assets/refs/apa-cv.csl",
               full: true, title: none)
 ```
@@ -150,6 +165,7 @@ read_csv(here("data", "software.csv"), show_col_types = FALSE) |>
 ```{=typst}
 #show regex("Friedel, J\.( E\.)?"): strong
 #show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#show "?.": "?"
 #bibliography("assets/refs/Software.bib", style: "assets/refs/apa-cv.csl",
               full: true, title: none)
 ```
@@ -166,6 +182,7 @@ read_csv(here("data", "awards.csv"), show_col_types = FALSE) |>
 ```{=typst}
 #show regex("Friedel, J\.( E\.)?"): strong
 #show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#show "?.": "?"
 #bibliography("assets/refs/Reports.bib", style: "assets/refs/apa-cv.csl",
               full: true, title: none)
 ```
@@ -175,6 +192,7 @@ read_csv(here("data", "awards.csv"), show_col_types = FALSE) |>
 ```{=typst}
 #show regex("Friedel, J\.( E\.)?"): strong
 #show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#show "?.": "?"
 #bibliography("assets/refs/Invited Pres.bib", style: "assets/refs/apa-cv.csl",
               full: true, title: none)
 ```
@@ -184,6 +202,7 @@ read_csv(here("data", "awards.csv"), show_col_types = FALSE) |>
 ```{=typst}
 #show regex("Friedel, J\.( E\.)?"): strong
 #show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#show "?.": "?"
 #bibliography("assets/refs/Symposia Organized.bib", style: "assets/refs/apa-cv.csl",
               full: true, title: none)
 ```
@@ -193,6 +212,7 @@ read_csv(here("data", "awards.csv"), show_col_types = FALSE) |>
 ```{=typst}
 #show regex("Friedel, J\.( E\.)?"): strong
 #show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#show "?.": "?"
 #bibliography("assets/refs/Panels Organized.bib", style: "assets/refs/apa-cv.csl",
               full: true, title: none)
 ```
@@ -202,6 +222,7 @@ read_csv(here("data", "awards.csv"), show_col_types = FALSE) |>
 ```{=typst}
 #show regex("Friedel, J\.( E\.)?"): strong
 #show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#show "?.": "?"
 #bibliography("assets/refs/Submitted Pres.bib", style: "assets/refs/apa-cv.csl",
               full: true, title: none)
 ```
@@ -210,6 +231,7 @@ read_csv(here("data", "awards.csv"), show_col_types = FALSE) |>
 ```{=typst}
 #show regex("Friedel, J\.( E\.)?"): strong
 #show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#show "?.": "?"
 #bibliography("assets/refs/Posters.bib", style: "assets/refs/apa-cv.csl",
               full: true, title: none)
 ```
@@ -221,21 +243,7 @@ read_csv(here("data", "awards.csv"), show_col_types = FALSE) |>
 
 ```{r}
 
-read_csv(
-  here("data", "teaching_instructor.csv"),
-  show_col_types = FALSE,
-  na = c("", "Present", "NA")
-) |>
-  dplyr::mutate(
-    start = make_date(start),
-    end = make_date(end)
-  ) |> 
-  format_date(
-    start = "start",
-    end = "end",
-    date_format = "%Y",
-    sep = " -- ",
-  ) |>
+read_dated("teaching_instructor.csv") |>
   resume_entry(details = c("details_1", "details_2"))
 ```
 
@@ -243,21 +251,7 @@ read_csv(
 
 ```{r}
 
-read_csv(
-  here("data", "teaching_assistant.csv"),
-  show_col_types = FALSE,
-  na = c("", "Present", "NA")
-) |>
-  dplyr::mutate(
-    start = make_date(start),
-    end = make_date(end)
-  ) |> 
-  format_date(
-    start = "start",
-    end = "end",
-    date_format = "%Y",
-    sep = " -- ",
-  ) |>
+read_dated("teaching_assistant.csv") |>
   resume_entry(details = c("details_1", "details_2"))
 ```
 
@@ -271,8 +265,8 @@ read_csv(here("data", "professional_development.csv"), show_col_types = FALSE) |
 ## Professional Work Experience
 
 ```{r}
-read_csv(here("data", "work_experience.csv"), show_col_types = FALSE) |>
-  resume_entry(date = "start", details = c("details_1","details_2"))
+read_dated("work_experience.csv") |>
+  resume_entry(details = c("details_1","details_2"))
 ```
 
 ## Relevant Coursework
@@ -328,21 +322,7 @@ cat("```{=typst}\n#grid(columns: (1fr, 1fr), column-gutter: 1em,\n[\n",
 
 ```{r}
 
-read_csv(
-  here("data", "professional_service.csv"),
-  show_col_types = FALSE,
-  na = c("", "Present", "NA")
-) |>
-  dplyr::mutate(
-    start = make_date(start),
-    end = make_date(end)
-  ) |> 
-  format_date(
-    start = "start",
-    end = "end",
-    date_format = "%Y",
-    sep = " -- ",
-  ) |>
+read_dated("professional_service.csv") |>
   resume_entry(details = c("details_1", "details_2"))
 
 ```
@@ -351,21 +331,7 @@ read_csv(
 
 ```{r}
 
-read_csv(
-  here("data", "university_service.csv"),
-  show_col_types = FALSE,
-  na = c("", "Present", "NA")
-) |>
-  dplyr::mutate(
-    start = make_date(start),
-    end = make_date(end)
-  ) |> 
-  format_date(
-    start = "start",
-    end = "end",
-    date_format = "%Y",
-    sep = " -- ",
-  ) |>
+read_dated("university_service.csv") |>
   resume_entry(details = c("details_1", "details_2"))
 
 ```

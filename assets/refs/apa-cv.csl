@@ -898,8 +898,12 @@
   <macro name="title-volume">
     <group delimiter=", ">
       <choose>
-        <!-- Assume that `part-number` and `part-title` of monographic items refer to the source book/volume -->
-        <if variable="volume-title">
+        <!-- Typst copies a chapter's book title into `volume-title`; skip it when `container-title` is present -->
+        <if match="all" variable="volume-title container-title">
+          <text macro="label-volume"/>
+          <text macro="title-part"/>
+        </if>
+        <else-if variable="volume-title">
           <group delimiter=": ">
             <group delimiter=". ">
               <text macro="label-volume"/>
@@ -907,7 +911,7 @@
             </group>
             <text macro="title-part"/>
           </group>
-        </if>
+        </else-if>
         <else-if variable="part-title">
           <text macro="label-volume"/>
           <text macro="title-part"/>
