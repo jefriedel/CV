@@ -161,6 +161,60 @@ read_csv(here("data", "awards.csv"), show_col_types = FALSE) |>
   resume_entry(date = "start", details = c("details_1","details_2"))
 ```
 
+## Reports
+
+```{=typst}
+#show regex("Friedel, J\.( E\.)?"): strong
+#show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#bibliography("assets/refs/Reports.bib", style: "assets/refs/apa-cv.csl",
+              full: true, title: none)
+```
+
+## Invited Presentations
+
+```{=typst}
+#show regex("Friedel, J\.( E\.)?"): strong
+#show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#bibliography("assets/refs/Invited Pres.bib", style: "assets/refs/apa-cv.csl",
+              full: true, title: none)
+```
+
+## Symposia Organized
+
+```{=typst}
+#show regex("Friedel, J\.( E\.)?"): strong
+#show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#bibliography("assets/refs/Symposia Organized.bib", style: "assets/refs/apa-cv.csl",
+              full: true, title: none)
+```
+
+## Panels Organized
+
+```{=typst}
+#show regex("Friedel, J\.( E\.)?"): strong
+#show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#bibliography("assets/refs/Panels Organized.bib", style: "assets/refs/apa-cv.csl",
+              full: true, title: none)
+```
+
+## Papers Presented at Professional Meetings
+
+```{=typst}
+#show regex("Friedel, J\.( E\.)?"): strong
+#show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#bibliography("assets/refs/Submitted Pres.bib", style: "assets/refs/apa-cv.csl",
+              full: true, title: none)
+```
+## Posters Presented at Professional Meetings
+
+```{=typst}
+#show regex("Friedel, J\.( E\.)?"): strong
+#show regex("\\\\emph\{[^}]*\}"): it => emph(it.text.slice(6, -1))
+#bibliography("assets/refs/Posters.bib", style: "assets/refs/apa-cv.csl",
+              full: true, title: none)
+```
+
+
 ## Teaching Experience
 
 ### Instructor
